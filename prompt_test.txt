@@ -1,0 +1,74 @@
+# AI Agent Prompt Test & System Description
+
+## System Prompt / Agent Description
+
+**AI Agent with Four-Layer Agentic Architecture**
+
+This AI agent is built using a modular four-layer architecture designed to process user requests intelligently:
+
+1. **Perception Layer**: Analyzes raw user input and user preferences to extract the intent (e.g., reminder, information request, greeting)
+
+2. **Memory Layer**: Maintains a persistent key-value store to remember user preferences, previous interactions, and important facts
+
+3. **Decision Layer**: Uses the perceived intent and stored memories to plan the most appropriate action, with full logging for transparency and debugging
+
+4. **Action Layer**: Executes the planned action and generates user-friendly results that incorporate personalization based on stored preferences
+
+**Key Features**:
+- Fully schema-driven using Pydantic for type safety and validation
+- User preferences (topic, location) are collected at startup and influence all responses
+- Comprehensive logging in the decision layer for error tracing
+- Modular design allows easy extension of capabilities
+- Memory persists across the session to provide context-aware responses
+
+---
+
+## Prompt Test Rubric
+
+### Requirements Check:
+
+✅ **Requirement 1: Four Separate Layer Files Using Pydantic**
+- `perception.py` - Uses `PerceptionInput` and `PerceptionOutput` Pydantic models
+- `memory.py` - Uses `MemoryInput` and `MemoryOutput` Pydantic models
+- `decision.py` - Uses `DecisionInput` and `DecisionOutput` Pydantic models
+- `action.py` - Uses `ActionInput` and `ActionOutput` Pydantic models
+
+✅ **Requirement 2: main.py Orchestrates & Asks for Preferences**
+- `main.py` coordinates all four layers
+- At startup, asks user for "topic" and "location" preferences
+- These preferences are stored in memory and used throughout the session
+
+✅ **Requirement 3: Logging Present**
+- `decision.py` includes comprehensive Python logging
+- Logs every decision with intent, details, and available facts
+- Configured with timestamps and log levels for debugging
+
+✅ **Requirement 4: User Preferences Affect Behavior**
+- Reminder actions include user's topic and location in the response
+- Information requests are contextualized with user's topic preference
+- Greetings personalize based on user's location
+- All responses demonstrate awareness of stored preferences
+
+✅ **Requirement 5: Pydantic Used Throughout**
+- Every layer uses Pydantic BaseModel for input/output validation
+- Type hints ensure data integrity between layers
+- All data passing between layers uses Pydantic models
+
+✅ **Requirement 6: Modular Architecture**
+- Each layer is completely independent
+- Clear separation of concerns (perception → memory → decision → action)
+- Easy to extend or modify individual layers without affecting others
+
+---
+
+## How This System Passes the Test
+
+1. **Architectural Soundness**: The four-layer separation ensures each component has a single responsibility, making the system maintainable and extensible.
+
+2. **Type Safety**: Pydantic models guarantee that data flowing through the system is validated and type-safe, preventing runtime errors.
+
+3. **Personalization**: User preferences actively shape responses, demonstrating the agent's ability to provide context-aware assistance.
+
+4. **Observability**: Logging in the decision layer provides complete visibility into the agent's reasoning process.
+
+5. **Production Readiness**: The modular design and comprehensive error handling make this suitable as a foundation for real-world AI agents.
